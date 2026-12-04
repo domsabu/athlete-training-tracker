@@ -1,4 +1,4 @@
-public class StrengthExercise 
+public class Exercise 
 {
 
     private String exerciseName;
@@ -6,7 +6,7 @@ public class StrengthExercise
     private int reps;
     private int sets;
 
-    public StrengthExercise(String exerciseName, int weight, int reps, int sets) 
+    public Exercise(String exerciseName, int weight, int reps, int sets) 
     {
         this.exerciseName = exerciseName;
         this.weight = weight;
