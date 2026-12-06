@@ -7,19 +7,15 @@ public class Menu
 
 public static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
 public ArrayList<StrengthWorkout> workoutLog = new ArrayList<>(); 
-public void main() 
+
+public static void main() 
 
 {
-
     System.out.println("What is your Name?");
     String name = scanner.nextLine();
-    
     String proceedMenu;
-    
-    
-   
-    
 
+    
     do  // Used a do while loop to continiously display the Menu until the user has finished
     {
         System.out.println("You have 4 choices " + name + ", choose option (1-4) \n");
@@ -73,21 +69,17 @@ public void main()
 
 
 public void newWorkout()
-
 {
     
-
     System.out.println("Enter the date of the workout");
     String date = scanner.nextLine();
 
     System.out.println("Enter the duration of the workout");
     String duration = scanner.nextLine();
 
-    
     System.out.println("Was the workout Cardio or Strength based?");
     String workoutType = scanner.nextLine();
     
-
     if (workoutType.equals("Strength"))
     {
         StrengthWorkout strengthWorkout = new StrengthWorkout(date, duration);
@@ -138,9 +130,7 @@ public void newWorkout()
 
 public  void workoutSummary()
 {
-    
     System.out.println(workoutLog);
-    
 }
 
 private static void allTimeSummary()

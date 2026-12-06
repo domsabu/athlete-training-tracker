@@ -1,16 +1,15 @@
 import java.util.ArrayList;
 
-public class StrengthWorkout 
+public class StrengthWorkout extends Workout
 {
-    private String date;
-    private String duration;
+    
+    
     private ArrayList<Exercise> singleWorkout = new ArrayList<>(); 
     
 
-    public StrengthWorkout(String date, String duration)
+    public StrengthWorkout(String date,String duration)
     {
-        this.date = date;
-        this.duration = duration;
+        super(date, duration);
     }
 
     public void addExercise(Exercise exercise)
@@ -18,9 +17,9 @@ public class StrengthWorkout
         singleWorkout.add(exercise);
     }
 
-
+    @Override
     public String toString()
     {
-        return date + duration + singleWorkout;
+        return "Date: " + super.getDate() + "Duration: " + super.getDuration() + "\n" + singleWorkout;
     }
 }
