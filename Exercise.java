@@ -2,11 +2,11 @@ public class Exercise
 {
 
     private String exerciseName;
-    private int weight;
+    private double weight;
     private int reps;
     private int sets;
 
-    public Exercise(String exerciseName, int weight, int reps, int sets) 
+    public Exercise(String exerciseName, double weight, int reps, int sets) 
     {
         this.exerciseName = exerciseName;
         this.weight = weight;
@@ -18,7 +18,6 @@ public class Exercise
     {
         return "Exercise: " + exerciseName + ": " + " sets: " + sets + " reps: " + reps + " Weight:  " + weight + "\n";
     }
-
     
 
 }

@@ -5,14 +5,15 @@ import java.util.Scanner;
 public class Menu
 {
 
-public static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
-public ArrayList<StrengthWorkout> workoutLog = new ArrayList<>(); 
+private static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
+private ArrayList<StrengthWorkout> workoutLog = new ArrayList<>(); 
 
-public static void main() 
+public void main() 
 
 {
     System.out.println("What is your Name?");
     String name = scanner.nextLine();
+
     String proceedMenu;
 
     
@@ -47,15 +48,13 @@ public static void main()
 
         else if (menuChoice == 2)
         {
-           workoutSummary();
+            ;
         }
 
         else if(menuChoice == 3)
         {
             allTimeSummary();
         }
-
-        
 
         System.out.println("Do you want to continue? Y/N");
         proceedMenu = scanner.nextLine();
@@ -66,6 +65,26 @@ public static void main()
     while (proceedMenu.equals("Y"));
 
 }
+
+public Boolean IntinputRetrieval(String userQuestion)
+{
+    boolean valid = false;
+    int number;
+
+   while(!valid)
+   {
+    System.out.println(userQuestion);
+    number = scanner.nextInt();
+
+    ;
+
+    
+    
+   }
+   return true;
+
+}
+
 
 
 public void newWorkout()
@@ -122,7 +141,7 @@ public void newWorkout()
 
     else if(workoutType.equals("Cardio"))
     {
-        ;
+        
     }
 }
    
@@ -135,11 +154,8 @@ public  void workoutSummary()
 
 private static void allTimeSummary()
 {
-   
     
 }
-
-
 
 }
 
