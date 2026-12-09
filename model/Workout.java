@@ -1,13 +1,13 @@
-
+package model;
 
 public class Workout 
 {
     private String date;
-    private String duration;
+    private int duration;
 
     
 
-    public Workout(String date, String duration)
+    public Workout(String date, int duration)
     {
         this.date = date;
         this.duration = duration;
@@ -18,9 +18,14 @@ public class Workout
        return date;
     }
 
-    public String getDuration()
+    public int getDuration()
     {
        return duration;
+    }
+
+    public String displaySummary()
+    {
+        return "";
     }
 }
 

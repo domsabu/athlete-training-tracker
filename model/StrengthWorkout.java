@@ -1,3 +1,4 @@
+package model;
 import java.util.ArrayList;
 
 public class StrengthWorkout extends Workout
@@ -7,7 +8,7 @@ public class StrengthWorkout extends Workout
     private ArrayList<Exercise> singleWorkout = new ArrayList<>(); 
     
 
-    public StrengthWorkout(String date,String duration)
+    public StrengthWorkout(String date,int duration)
     {
         super(date, duration);
     }
@@ -18,7 +19,7 @@ public class StrengthWorkout extends Workout
     }
 
     @Override
-    public String toString()
+    public String displaySummary()
     {
         return "Date: " + super.getDate() + "Duration: " + super.getDuration() + "\n" + singleWorkout;
     }

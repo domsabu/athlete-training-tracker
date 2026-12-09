@@ -1,7 +1,9 @@
+package menu;
 
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import model.*;
 
 public class Menu
 {
@@ -21,11 +23,9 @@ public void main()
     do  // Used a do while loop to continiously display the Menu until the user has finished
     {
         System.out.println("You have 4 choices " + name + "\n");
-        System.out.println("Option 1: Add a new workout");
-        System.out.println("Option 2: Display Workout Summary");
-        System.out.println("Option 3: Display Weekly Summary");
-        System.out.println("Option 4: Display Personal Records");
 
+        String menuChoiceList = ("Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary \n Option 4: Display Personal Records");
+        System.out.println(menuChoiceList);
         int menuChoice = Intinputreader("choose option (1-4)");
         
         // Input validation for the menuChoice number in the Menu to prevent syntax error
@@ -33,6 +33,7 @@ public void main()
         while (menuChoice < 1 || menuChoice > 4)
         {
             System.out.println("Invalid range, please choose between option 1-4");
+            System.out.println(menuChoiceList);
             menuChoice = scanner.nextInt();
             scanner.nextLine();
         }
@@ -75,9 +76,22 @@ while (!valid)
     try
     {
         System.out.println(userQuestion);
-        number = scanner.nextInt();
-        scanner.nextLine();
-        valid = checkPositiveInt(number);
+        if (scanner.hasNextInt())
+        {
+            number = scanner.nextInt();
+            scanner.nextLine();
+            valid = checkPositiveInt(number);
+        }
+
+        else if(scanner.hasNextDouble())
+        {
+            scanner.nextLine();
+            System.out.println("Whole numbers only, please try again");
+            valid = false;
+        }
+
+        
+        
     }
 
     catch (InputMismatchException e)
@@ -96,6 +110,11 @@ public static Boolean checkPositiveInt(int number)
     return number >= 0;
 }
 
+public static Boolean checkPositiveDouble(double doubleNumber)
+{
+    return doubleNumber >= 0;
+}
+
 
 
 
@@ -105,8 +124,7 @@ public void newWorkout()
     System.out.println("Enter the date of the workout");
     String date = scanner.nextLine();
 
-    System.out.println("Enter the duration of the workout");
-    String duration = scanner.nextLine();
+    int duration = Intinputreader("Enter the duration of the workout in minutes");
 
     System.out.println("Was the workout Cardio or Strength based?");
     String workoutType = scanner.nextLine();
@@ -123,7 +141,7 @@ public void newWorkout()
         System.out.print("Exercise name: ");
         String exerciseName = scanner.nextLine();
 
-        int weight = Intinputreader("Weight (kg): ");
+        double weight = Intinputreader("Weight (kg): ");
 
         int sets = Intinputreader("Sets: ");
     
