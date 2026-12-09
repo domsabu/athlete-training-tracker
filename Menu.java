@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Menu
@@ -19,15 +20,13 @@ public void main()
     
     do  // Used a do while loop to continiously display the Menu until the user has finished
     {
-        System.out.println("You have 4 choices " + name + ", choose option (1-4) \n");
+        System.out.println("You have 4 choices " + name + "\n");
         System.out.println("Option 1: Add a new workout");
         System.out.println("Option 2: Display Workout Summary");
         System.out.println("Option 3: Display Weekly Summary");
         System.out.println("Option 4: Display Personal Records");
 
-        int menuChoice = scanner.nextInt();
-        System.out.println(""); // Make output cleaner
-        scanner.nextLine();
+        int menuChoice = Intinputreader("choose option (1-4)");
         
         // Input validation for the menuChoice number in the Menu to prevent syntax error
 
@@ -48,7 +47,7 @@ public void main()
 
         else if (menuChoice == 2)
         {
-            ;
+            workoutSummary();
         }
 
         else if(menuChoice == 3)
@@ -66,24 +65,37 @@ public void main()
 
 }
 
-public Boolean IntinputRetrieval(String userQuestion)
+public static int Intinputreader(String userQuestion)
+{   
+    Boolean valid = false;
+    int number = 0;
+    
+while (!valid)
 {
-    boolean valid = false;
-    int number;
+    try
+    {
+        System.out.println(userQuestion);
+        number = scanner.nextInt();
+        scanner.nextLine();
+        valid = checkPositiveInt(number);
+    }
 
-   while(!valid)
-   {
-    System.out.println(userQuestion);
-    number = scanner.nextInt();
-
-    ;
-
+    catch (InputMismatchException e)
+    {
+        System.out.println("Please enter a valid integer");
+        scanner.nextLine();
+    }
     
-    
-   }
-   return true;
-
 }
+
+    return number;
+}
+
+public static Boolean checkPositiveInt(int number)
+{
+    return number >= 0;
+}
+
 
 
 
@@ -107,20 +119,15 @@ public void newWorkout()
 
         do 
         { 
+
         System.out.print("Exercise name: ");
         String exerciseName = scanner.nextLine();
 
-        System.out.println("Weight (kg): ");
-        int weight = scanner.nextInt();
-        scanner.nextLine();
+        int weight = Intinputreader("Weight (kg): ");
 
-        System.out.println("Sets: ");
-        int sets = scanner.nextInt();
-        scanner.nextLine();
-
-        System.out.println("Reps: ");
-        int reps = scanner.nextInt();
-        scanner.nextLine();
+        int sets = Intinputreader("Sets: ");
+    
+        int reps = Intinputreader("Reps: ");
 
         
         Exercise exercise = new Exercise(exerciseName, weight, reps, sets);  
@@ -130,8 +137,6 @@ public void newWorkout()
         System.out.println("Do you need to add another exercise? Y/N");
         proceedAddingExercise = scanner.nextLine();
 
-        
-        
         } 
         
         while (proceedAddingExercise.equals("Y"));
