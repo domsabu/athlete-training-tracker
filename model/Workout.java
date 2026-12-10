@@ -23,7 +23,7 @@ public class Workout
        return duration;
     }
 
-    public String displaySummary()
+    public String toString()
     {
         return "";
     }

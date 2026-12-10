@@ -16,10 +16,19 @@ public class Exercise
         this.sets = sets;
     }
 
+
+    public double totalWeightForExercise()
+    {
+        return weight * reps * sets;
+    }
+
+    public int getSets()
+    {
+        return sets;
+    }
+
     public String toString()
     {
         return "Exercise: " + exerciseName + ": " + " sets: " + sets + " reps: " + reps + " Weight:  " + weight + "\n";
     }
-    
-
 }

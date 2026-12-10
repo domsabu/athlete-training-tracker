@@ -1,6 +1,7 @@
 package model;
 import java.util.ArrayList;
 
+
 public class StrengthWorkout extends Workout
 {
     
@@ -18,9 +19,35 @@ public class StrengthWorkout extends Workout
         singleWorkout.add(exercise);
     }
 
-    @Override
-    public String displaySummary()
+    public double calculateTotalWeight()
     {
-        return "Date: " + super.getDate() + "Duration: " + super.getDuration() + "\n" + singleWorkout;
+        double total = 0;
+
+        for (int i = 0; i < singleWorkout.size(); i++)
+        {
+            total = total + singleWorkout.get(i).totalWeightForExercise();
+        }
+
+        return total;
+    }
+
+    public double calculateTotalSets()
+    {
+        int total = 0;
+
+        for (int i = 0; i < singleWorkout.size(); i++)
+        {
+            total = total + singleWorkout.get(i).getSets();
+        }
+
+        return total;
+    }
+
+
+
+    @Override
+    public String toString()
+    {
+        return "Date: " + super.getDate() + "Duration: " + super.getDuration() + "\n" + singleWorkout + "\n Total weight lifted: " + calculateTotalWeight() + "\n Total Sets: " + calculateTotalSets();
     }
 }

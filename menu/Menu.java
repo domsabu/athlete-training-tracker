@@ -24,9 +24,9 @@ public void main()
     {
         System.out.println("You have 4 choices " + name + "\n");
 
-        String menuChoiceList = ("Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary \n Option 4: Display Personal Records");
+        String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary \n Option 4: Display Personal Records");
         System.out.println(menuChoiceList);
-        int menuChoice = Intinputreader("choose option (1-4)");
+        int menuChoice = intInputReader("choose option (1-4)");
         
         // Input validation for the menuChoice number in the Menu to prevent syntax error
 
@@ -66,7 +66,7 @@ public void main()
 
 }
 
-public static int Intinputreader(String userQuestion)
+public static int intInputReader(String userQuestion)
 {   
     Boolean valid = false;
     int number = 0;
@@ -90,6 +90,41 @@ while (!valid)
             valid = false;
         }
 
+        
+        
+    }
+
+
+    
+
+    catch (InputMismatchException e)
+    {
+        System.out.println("Please enter a valid integer");
+        scanner.nextLine();
+    }
+    
+}
+
+    return number;
+}
+
+
+public static double Doubleinputreader(String userQuestion)
+{   
+    Boolean valid = false;
+    double number = 0;
+    
+while (!valid)
+{
+    try
+    {
+        System.out.println(userQuestion);
+        if (scanner.hasNextDouble())
+        {
+            number = scanner.nextDouble();
+            scanner.nextLine();
+            valid = checkPositiveDouble(number);
+        }
         
         
     }
@@ -124,7 +159,7 @@ public void newWorkout()
     System.out.println("Enter the date of the workout");
     String date = scanner.nextLine();
 
-    int duration = Intinputreader("Enter the duration of the workout in minutes");
+    int duration = intInputReader("Enter the duration of the workout in minutes");
 
     System.out.println("Was the workout Cardio or Strength based?");
     String workoutType = scanner.nextLine();
@@ -141,11 +176,11 @@ public void newWorkout()
         System.out.print("Exercise name: ");
         String exerciseName = scanner.nextLine();
 
-        double weight = Intinputreader("Weight (kg): ");
+        double weight = Doubleinputreader("Weight (kg): ");
 
-        int sets = Intinputreader("Sets: ");
+        int sets = intInputReader("Sets: ");
     
-        int reps = Intinputreader("Reps: ");
+        int reps = intInputReader("Reps: ");
 
         
         Exercise exercise = new Exercise(exerciseName, weight, reps, sets);  
