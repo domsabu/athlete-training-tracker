@@ -1,22 +1,20 @@
 package menu;
 
-import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import logic.WorkoutLog;
 import model.*;
 
 public class Menu
 {
 
 private static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
-private ArrayList<StrengthWorkout> workoutLog = new ArrayList<>(); 
-
+WorkoutLog workoutLogObject = new WorkoutLog();
 public void main() 
 
 {
     System.out.println("What is your Name?");
     String name = scanner.nextLine();
-
     String proceedMenu;
 
     
@@ -34,7 +32,7 @@ public void main()
         {
             System.out.println("Invalid range, please choose between option 1-4");
             System.out.println(menuChoiceList);
-            menuChoice = scanner.nextInt();
+            menuChoice = intInputReader("choose option (1-4)");
             scanner.nextLine();
         }
 
@@ -194,12 +192,35 @@ public void newWorkout()
         
         while (proceedAddingExercise.equals("Y"));
 
-        workoutLog.add(strengthWorkout);
+        workoutLogObject.addToWorkoutLog(strengthWorkout);
     }
 
     else if(workoutType.equals("Cardio"))
     {
         
+        int count = 0;
+        for (CardioType cardioTypes : CardioType.values())
+        {
+            count ++;
+            System.out.println(count + ". " + cardioTypes);
+        } 
+
+        int choice = intInputReader("Choose your cardio type");
+        while (choice < 1 || choice > CardioType.values().length)
+        {
+            choice = intInputReader("Choose your cardio type") - 1; // Index starts at 0
+        } 
+
+        CardioType finalCardioChoice = CardioType.values()[choice];
+
+        double distance = Doubleinputreader("Enter distance (km)");
+
+        CardioWorkout cardio = new CardioWorkout(date, duration, distance, finalCardioChoice);
+        workoutLogObject.addToWorkoutLog(cardio);
+
+        
+
+
     }
 }
    
@@ -207,7 +228,9 @@ public void newWorkout()
 
 public  void workoutSummary()
 {
-    System.out.println(workoutLog);
+    System.out.println("Input the date of the workout");
+    String date = scanner.nextLine();
+    System.out.println(workoutLogObject.findWorkout(date));
 }
 
 private static void allTimeSummary()

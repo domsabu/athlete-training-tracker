@@ -5,8 +5,8 @@ import java.util.ArrayList;
 public class StrengthWorkout extends Workout
 {
     
-    
     private ArrayList<Exercise> singleWorkout = new ArrayList<>(); 
+    
     
 
     public StrengthWorkout(String date,int duration)

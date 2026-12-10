@@ -29,6 +29,6 @@ public class Exercise
 
     public String toString()
     {
-        return "Exercise: " + exerciseName + ": " + " sets: " + sets + " reps: " + reps + " Weight:  " + weight + "\n";
+        return "Exercise: " + exerciseName + ": " + " sets: " + sets + " reps: " + reps + " Weight:  " + weight;
     }
 }
