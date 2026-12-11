@@ -1,15 +1,27 @@
 package logic;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import model.*;
 
 public class WorkoutLog 
 {
     private ArrayList<Workout> workoutLog = new ArrayList<>(); 
+    private int weeklyTarget = 0;
 
     public void addToWorkoutLog(Workout workout)
     {
         workoutLog.add(workout);
+    }
+
+    public void setWeeklyTarget(int target)
+    {
+        target = weeklyTarget;
+    }
+
+    public int getWeeklyTarget()
+    {
+        return weeklyTarget;
     }
 
     
@@ -20,10 +32,45 @@ public class WorkoutLog
 
     public int getTotalWorkouts()
     {
-        return workoutLog.size();
+        LocalDate today = LocalDate.now();
+        LocalDate oneWeekAgoDate = today.minusDays(6);
+        int count = 0;
+
+        for (Workout i : workoutLog)
+        {
+            if (i.getDate().isAfter(oneWeekAgoDate) && i.getDate().isBefore(today))
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
-    public ArrayList<Workout> findWorkout(String date)
+    public String getTrainingStatus()
+    {
+        int totalWorkouts = getTotalWorkouts();
+        String targetMessage = "";
+
+        if (totalWorkouts == weeklyTarget)
+        {
+            targetMessage = "On target";
+        }
+
+        else if(totalWorkouts < weeklyTarget)
+        {
+            targetMessage = "Not on target";
+        }
+
+        else if(totalWorkouts > weeklyTarget)
+        {
+            targetMessage = "Over target";
+        }
+
+        return targetMessage;
+    }
+
+    public ArrayList<Workout> findWorkout(LocalDate date)
     {
         ArrayList<Workout> matchesFound = new ArrayList<>();  // There can be multiple workouts on the same day
         for (Workout i : workoutLog)

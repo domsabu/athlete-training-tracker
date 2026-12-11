@@ -1,18 +1,21 @@
 package model;
 
+import java.time.LocalDate;
+
+
 public abstract class Workout 
 {
-    private String date;
+    private LocalDate date;
     private int duration;
 
 
-    public Workout(String date, int duration)
+    public Workout(LocalDate date, int duration)
     {
         this.date = date;
         this.duration = duration;
     }
 
-    public String getDate()
+    public LocalDate getDate()
     {
        return date;
     }

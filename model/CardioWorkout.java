@@ -1,5 +1,7 @@
 package model;
 
+import java.time.LocalDate;
+
 
 public class CardioWorkout extends Workout
 {
@@ -8,20 +10,20 @@ public class CardioWorkout extends Workout
 
 
 
-    public CardioWorkout(String date,int duration, double distance, CardioType cardioType)
+    public CardioWorkout(LocalDate date,int duration, double distance, CardioType cardioType)
     {   
         super(date, duration);
         this.distance = distance;
         this.cardioType = cardioType;
     }
 
-    public double calculatePace()
+    public String calculatePace()
     {
         if (distance == 0)
         {
-            return 0;
+            return "0";
         }
-        return super.getDuration()/distance;
+        return super.getDuration()/distance + " min/km";
 
         
     }
@@ -29,6 +31,6 @@ public class CardioWorkout extends Workout
     @Override
     public String toString()
     {
-        return "Date: " + super.getDate() + "\n" + "Type: " + cardioType + "\n" + "Distance (km): " + distance + "\n" + "Duration: " + super.getDuration();
+        return "Date: " + super.getDate() + "\n" + "Type: " + cardioType + "\n" + "Distance (km): " + distance + "\n" + "Duration: " + super.getDuration() + "Pace: " + calculatePace();
     }
 }

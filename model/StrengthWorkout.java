@@ -1,4 +1,5 @@
 package model;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 
@@ -9,7 +10,7 @@ public class StrengthWorkout extends Workout
     
     
 
-    public StrengthWorkout(String date,int duration)
+    public StrengthWorkout(LocalDate date,int duration)
     {
         super(date, duration);
     }
