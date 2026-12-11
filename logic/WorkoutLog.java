@@ -11,12 +11,17 @@ public class WorkoutLog
     {
         workoutLog.add(workout);
     }
+
     
     public ArrayList<Workout> getWorkoutLog()
     {
         return workoutLog;
     }
 
+    public int getTotalWorkouts()
+    {
+        return workoutLog.size();
+    }
 
     public ArrayList<Workout> findWorkout(String date)
     {
@@ -26,11 +31,6 @@ public class WorkoutLog
             if (i.getDate().equals(date))
             {
                 matchesFound.add(i);
-            }
-
-            else if(matchesFound.isEmpty())
-            {
-                System.out.println("No workouts could be found");
             }
         }
 

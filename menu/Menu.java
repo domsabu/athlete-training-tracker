@@ -22,7 +22,7 @@ public void main()
     {
         System.out.println("You have 4 choices " + name + "\n");
 
-        String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary \n Option 4: Display Personal Records");
+        String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary");
         System.out.println(menuChoiceList);
         int menuChoice = intInputReader("choose option (1-4)");
         
@@ -51,7 +51,7 @@ public void main()
 
         else if(menuChoice == 3)
         {
-            allTimeSummary();
+            weeklySummary();
         }
 
         System.out.println("Do you want to continue? Y/N");
@@ -208,10 +208,10 @@ public void newWorkout()
         int choice = intInputReader("Choose your cardio type");
         while (choice < 1 || choice > CardioType.values().length)
         {
-            choice = intInputReader("Choose your cardio type") - 1; // Index starts at 0
+            choice = intInputReader("Choose your cardio type"); // Index starts at 0
         } 
 
-        CardioType finalCardioChoice = CardioType.values()[choice];
+        CardioType finalCardioChoice = CardioType.values()[choice-1]; // Index starts at 0
 
         double distance = Doubleinputreader("Enter distance (km)");
 
@@ -230,12 +230,21 @@ public  void workoutSummary()
 {
     System.out.println("Input the date of the workout");
     String date = scanner.nextLine();
-    System.out.println(workoutLogObject.findWorkout(date));
+
+    if (workoutLogObject.findWorkout(date).isEmpty())
+    {
+        System.out.println("No workouts found");
+    }
+
+    else
+    {
+        System.out.println(workoutLogObject.findWorkout(date));
+    }
 }
 
-private static void allTimeSummary()
+public void weeklySummary()
 {
-    
+    ;
 }
 
 }
