@@ -16,7 +16,7 @@ public class WorkoutLog
 
     public void setWeeklyTarget(int target)
     {
-        target = weeklyTarget;
+        weeklyTarget = target;
     }
 
     public int getWeeklyTarget()
@@ -30,7 +30,7 @@ public class WorkoutLog
         return workoutLog;
     }
 
-    public int getTotalWorkouts()
+    public int countTotalWorkouts()
     {
         LocalDate today = LocalDate.now();
         LocalDate oneWeekAgoDate = today.minusDays(6);
@@ -49,7 +49,7 @@ public class WorkoutLog
 
     public String getTrainingStatus()
     {
-        int totalWorkouts = getTotalWorkouts();
+        int totalWorkouts = countTotalWorkouts();
         String targetMessage = "";
 
         if (totalWorkouts == weeklyTarget)
