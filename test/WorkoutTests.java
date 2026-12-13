@@ -50,7 +50,7 @@ public static void paceWithZeroDistance()
 
     String result = workout.calculatePace();
 
-    check("pace is 0 when distance is 0", result.equals(0));
+    check("pace is 0 when distance is 0", result.equals("0"));
 
 }
 
@@ -95,7 +95,7 @@ public static void main(String[] args)
 
     System.out.println();
 
-    System.out.println("passed: " + passed + "failed: " + failed );
+    System.out.println("passed: " + passed + " failed: " + failed );
 }
 
 }

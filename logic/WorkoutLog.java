@@ -38,7 +38,7 @@ public class WorkoutLog
 
         for (Workout i : workoutLog)
         {
-            if (i.getDate().isAfter(oneWeekAgoDate) && i.getDate().isBefore(today))
+            if (!i.getDate().isBefore(oneWeekAgoDate) && (!i.getDate().isAfter(today)))
             {
                 count++;
             }
