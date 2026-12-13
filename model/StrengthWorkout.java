@@ -49,6 +49,6 @@ public class StrengthWorkout extends Workout
     @Override
     public String toString()
     {
-        return "Date: " + super.getDate() + "Duration: " + super.getDuration() + "\n" + singleWorkout + "\n Total weight lifted: " + calculateTotalWeight() + "\n Total Sets: " + calculateTotalSets();
+        return "Date: " + super.getDate() + "\n" + "Duration: " + super.getDuration() + "\n" + singleWorkout + "\n Total weight lifted: " + calculateTotalWeight() + "\n Total Sets: " + calculateTotalSets();
     }
 }

@@ -76,7 +76,7 @@ public LocalDate dateInputReader(String question)
 
         try 
         {
-            LocalDate.parse(date);
+            dateInput = LocalDate.parse(date);
             validDate = true;
         }
 
@@ -213,8 +213,8 @@ public void newWorkout()
         int reps = intInputReader("Reps: ", 1, 500);
 
         
-        Exercise exercise = new Exercise(exerciseName, weight, reps, sets);  
-        strengthWorkout.addExercise(exercise);
+        strengthWorkout.addExercise(new Exercise(exerciseName, weight, reps, sets));
+        
         
 
         System.out.println("Do you need to add another exercise? Y/N");
@@ -246,9 +246,6 @@ public void newWorkout()
         CardioWorkout cardio = new CardioWorkout(date, duration, distance, finalCardioChoice);
         workoutLogObject.addToWorkoutLog(cardio);
 
-        
-
-
     }
 }
    
@@ -274,9 +271,9 @@ public  void workoutSummary()
 
     
 
-public String weeklySummary()
+public void weeklySummary()
 {
-    return "Workouts this week: " + workoutLogObject.getTotalWorkouts() + "Weekly Target: " + workoutLogObject.getWeeklyTarget() + "Weekly Status: " + workoutLogObject.getWeeklyTarget();
+    System.out.println("Workouts this week: " + workoutLogObject.countTotalWorkouts() + "\n" + "Weekly Target: " + workoutLogObject.getWeeklyTarget() + "\n" + "Weekly Status: " + workoutLogObject.getWeeklyTarget());
 }
 
 }
