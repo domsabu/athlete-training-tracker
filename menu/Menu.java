@@ -20,7 +20,7 @@ public class Menu {
         int weeklyTargetSessions = intInputReader("How many workouts are you aiming for this week?", 1, 30);
         workoutLogObject.setWeeklyTarget(weeklyTargetSessions);
 
-        String proceedMenu;
+        Boolean proceedMenu;
 
         do // Used a do while loop to continiously display the Menu until the user has finished
         {
@@ -28,7 +28,7 @@ public class Menu {
 
             String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary");
             System.out.println(menuChoiceList);
-            int menuChoice = intInputReader("choose option (1-3)", 1, 4);
+            int menuChoice = intInputReader("choose option (1-3)", 1, 3);
 
             // Input validation for the menuChoice number in the Menu to prevent syntax error
             if (menuChoice == 1) {
@@ -39,10 +39,25 @@ public class Menu {
                 weeklySummary();
             }
 
-            System.out.println("Do you want to continue? Y/N");
-            proceedMenu = scanner.nextLine();
+            proceedMenu = yesNoInputReader("Do you want to continue? Y/N");
 
-        } while (proceedMenu.equalsIgnoreCase("Y"));
+        } while (proceedMenu);
+
+    }
+
+    public boolean yesNoInputReader(String question) {
+
+        while (true) {
+
+            System.out.println(question);
+            String userChoice = scanner.nextLine();
+            if (userChoice.equalsIgnoreCase("y")) {
+                return true;
+            } else if (userChoice.equalsIgnoreCase("n")) {
+                return false;
+            }
+
+        }
 
     }
 
