@@ -4,42 +4,34 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import model.*;
 
-public class WorkoutLog 
-{
-    private ArrayList<Workout> workoutLog = new ArrayList<>(); 
+public class WorkoutLog {
+
+    private ArrayList<Workout> workoutLog = new ArrayList<>();
     private int weeklyTarget = 0;
 
-    public void addToWorkoutLog(Workout workout)
-    {
+    public void addToWorkoutLog(Workout workout) {
         workoutLog.add(workout);
     }
 
-    public void setWeeklyTarget(int target)
-    {
+    public void setWeeklyTarget(int target) {
         weeklyTarget = target;
     }
 
-    public int getWeeklyTarget()
-    {
+    public int getWeeklyTarget() {
         return weeklyTarget;
     }
 
-    
-    public ArrayList<Workout> getWorkoutLog()
-    {
+    public ArrayList<Workout> getWorkoutLog() {
         return workoutLog;
     }
 
-    public int countTotalWorkouts()
-    {
+    public int countTotalWorkouts() {
         LocalDate today = LocalDate.now();
         LocalDate oneWeekAgoDate = today.minusDays(6);
         int count = 0;
 
-        for (Workout i : workoutLog)
-        {
-            if (!i.getDate().isBefore(oneWeekAgoDate) && (!i.getDate().isAfter(today)))
-            {
+        for (Workout i : workoutLog) {
+            if (!i.getDate().isBefore(oneWeekAgoDate) && (!i.getDate().isAfter(today))) {
                 count++;
             }
         }
@@ -47,36 +39,25 @@ public class WorkoutLog
         return count;
     }
 
-    public String getTrainingStatus()
-    {
+    public String getTrainingStatus() {
         int totalWorkouts = countTotalWorkouts();
         String targetMessage = "";
 
-        if (totalWorkouts == weeklyTarget)
-        {
+        if (totalWorkouts == weeklyTarget) {
             targetMessage = "On target";
-        }
-
-        else if(totalWorkouts < weeklyTarget)
-        {
+        } else if (totalWorkouts < weeklyTarget) {
             targetMessage = "Not on target";
-        }
-
-        else if(totalWorkouts > weeklyTarget)
-        {
+        } else if (totalWorkouts > weeklyTarget) {
             targetMessage = "Over target";
         }
 
         return targetMessage;
     }
 
-    public ArrayList<Workout> findWorkout(LocalDate date)
-    {
+    public ArrayList<Workout> findWorkout(LocalDate date) {
         ArrayList<Workout> matchesFound = new ArrayList<>();  // There can be multiple workouts on the same day
-        for (Workout i : workoutLog)
-        {
-            if (i.getDate().equals(date))
-            {
+        for (Workout i : workoutLog) {
+            if (i.getDate().equals(date)) {
                 matchesFound.add(i);
             }
         }

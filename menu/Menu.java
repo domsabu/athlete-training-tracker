@@ -8,276 +8,192 @@ import java.util.Scanner;
 import logic.WorkoutLog;
 import model.*;
 
-public class Menu
-{
+public class Menu {
 
-private static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
-WorkoutLog workoutLogObject = new WorkoutLog();
-public void main() 
+    private static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
+    WorkoutLog workoutLogObject = new WorkoutLog();
 
-{
-    System.out.println("What is your Name?");
-    String name = scanner.nextLine();
+    public void main() {
+        System.out.println("What is your Name?");
+        String name = scanner.nextLine();
 
-    int weeklyTargetSessions = intInputReader("How many workouts are you aiming for this week?", 1, 30);
-    workoutLogObject.setWeeklyTarget(weeklyTargetSessions);
+        int weeklyTargetSessions = intInputReader("How many workouts are you aiming for this week?", 1, 30);
+        workoutLogObject.setWeeklyTarget(weeklyTargetSessions);
 
-    String proceedMenu;
+        String proceedMenu;
 
-    
-    do  // Used a do while loop to continiously display the Menu until the user has finished
-    {
-        System.out.println("You have 3 choices " + name + "\n");
-
-        String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary");
-        System.out.println(menuChoiceList);
-        int menuChoice = intInputReader("choose option (1-3)", 1 , 4);
-        
-        // Input validation for the menuChoice number in the Menu to prevent syntax error
-
-       
-
-
-        if (menuChoice == 1)
+        do // Used a do while loop to continiously display the Menu until the user has finished
         {
-            newWorkout();
-        }
+            System.out.println("You have 3 choices " + name + "\n");
 
-        
+            String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary");
+            System.out.println(menuChoiceList);
+            int menuChoice = intInputReader("choose option (1-3)", 1, 4);
 
-        else if (menuChoice == 2)
-        {
-            workoutSummary();
-        }
+            // Input validation for the menuChoice number in the Menu to prevent syntax error
+            if (menuChoice == 1) {
+                newWorkout();
+            } else if (menuChoice == 2) {
+                workoutSummary();
+            } else if (menuChoice == 3) {
+                weeklySummary();
+            }
 
-        else if(menuChoice == 3)
-        {
-            weeklySummary();
-        }
+            System.out.println("Do you want to continue? Y/N");
+            proceedMenu = scanner.nextLine();
 
-        System.out.println("Do you want to continue? Y/N");
-        proceedMenu = scanner.nextLine();
- 
+        } while (proceedMenu.equalsIgnoreCase("Y"));
+
     }
 
-    while (proceedMenu.equalsIgnoreCase("Y"));
+    public LocalDate dateInputReader(String question) {
+        LocalDate dateInput = null;
+        boolean validDate = false;
 
-}
+        while (validDate == false) {
+            System.out.println(question);
+            String date = scanner.nextLine().trim();
 
-public LocalDate dateInputReader(String question)
-{
-    LocalDate dateInput = null;
-    boolean validDate = false;
-
-    while (validDate == false)
-    {
-        System.out.println(question);
-        String date = scanner.nextLine().trim();
-
-        try 
-        {
-            dateInput = LocalDate.parse(date);
-            validDate = true;
-        }
-
-        catch(DateTimeParseException e)
-        {
-            System.out.println("Invalid date, use YYYY-MM-DD");
-            validDate = false;
-        }
-    }
-
-    return dateInput;
-   
-}
-
-
-public static int intInputReader(String userQuestion, int min, int max)
-{   
-    Boolean valid = false;
-    int number = 0;
-    
-while (!valid)
-{
-    try
-    {
-        System.out.println(userQuestion);
-        if (scanner.hasNextInt())
-        {
-            number = scanner.nextInt();
-            scanner.nextLine();
-            valid = checkPositiveInt(number, min , max);
-            if (valid == false)
-            {
-                System.out.println("Out of range, please try again");
+            try {
+                dateInput = LocalDate.parse(date);
+                validDate = true;
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date, use YYYY-MM-DD");
+                validDate = false;
             }
         }
 
-        else if(scanner.hasNextDouble())
-        {
-            scanner.nextLine();
-            System.out.println("Whole numbers only, please try again");
-            valid = false;
-        }
+        return dateInput;
 
-        
-        
     }
 
+    public static int intInputReader(String userQuestion, int min, int max) {
+        Boolean valid = false;
+        int number = 0;
 
-    
+        while (!valid) {
 
-    catch (InputMismatchException e)
-    {
-        System.out.println("Please enter a valid integer");
-        scanner.nextLine();
-    }
-    
-}
-
-    return number;
-}
-
-
-public static double doubleInputReader(String userQuestion, double min, double max)
-{   
-    Boolean valid = false;
-    double number = 0;
-    
-while (!valid)
-{
-    try
-    {
-        System.out.println(userQuestion);
-        if (scanner.hasNextDouble())
-        {
-            number = scanner.nextDouble();
-            scanner.nextLine();
-            valid = checkPositiveDouble(number, min, max);
-            if (valid == false)
-            {
-                System.out.println("Out of range, please try again");
+            System.out.println(userQuestion);
+            if (scanner.hasNextInt()) {
+                number = scanner.nextInt();
+                scanner.nextLine();
+                valid = checkPositiveInt(number, min, max);
+                if (valid == false) {
+                    System.out.println("Out of range, please try again");
+                }
+            } else if (scanner.hasNextDouble()) {
+                scanner.nextLine();
+                System.out.println("Whole numbers only, please try again");
+                valid = false;
+            } else {
+                scanner.nextLine();
+                System.out.println("Enter a valid number");
+                valid = false;
             }
+
         }
-        
+
+        return number;
     }
 
-    catch (InputMismatchException e)
-    {
-        System.out.println("Please enter a valid integer");
-        scanner.nextLine();
-    }
-    
-}
+    public static double doubleInputReader(String userQuestion, double min, double max) {
+        Boolean valid = false;
+        double number = 0;
 
-    return number;
-}
+        while (!valid) {
+            try {
+                System.out.println(userQuestion);
+                if (scanner.hasNextDouble()) {
+                    number = scanner.nextDouble();
+                    scanner.nextLine();
+                    valid = checkPositiveDouble(number, min, max);
+                    if (valid == false) {
+                        System.out.println("Out of range, please try again");
+                    }
+                }
 
-public static boolean checkPositiveInt(int number, int min, int max)
-{
-    return number >= 0 && number >= min && number <= max;
-}
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a valid integer");
+                scanner.nextLine();
+            }
 
-public static boolean checkPositiveDouble(double doubleNumber, double min, double max)
-{
-    return doubleNumber >= 0 && doubleNumber >= min && doubleNumber <= max;
-}
+        }
 
-
-
-
-public void newWorkout()
-{
-    
-    LocalDate date = dateInputReader("Enter the date of the workout in format YYYY-MM-DD");
-    int duration = intInputReader("Enter the duration of the workout in minutes", 1 , 600);
-    int workoutType = intInputReader("1. Strength or 2. Cardio Workout?", 1, 2);
-    
-    
-    if (workoutType == 1)
-    {
-        StrengthWorkout strengthWorkout = new StrengthWorkout(date, duration);
-
-        String proceedAddingExercise; // asking user if they want to add more exercises 
-
-        do 
-        { 
-
-        System.out.print("Exercise name: ");
-        String exerciseName = scanner.nextLine();
-
-        double weight = doubleInputReader("Weight (kg): ", 0.1 , 2500.0);
-
-        int sets = intInputReader("Sets: ", 1, 100);
-    
-        int reps = intInputReader("Reps: ", 1, 500);
-
-        
-        strengthWorkout.addExercise(new Exercise(exerciseName, weight, reps, sets));
-        
-        
-
-        System.out.println("Do you need to add another exercise? Y/N");
-        proceedAddingExercise = scanner.nextLine();
-
-        } 
-        
-        while (proceedAddingExercise.equals("Y"));
-
-        workoutLogObject.addToWorkoutLog(strengthWorkout);
+        return number;
     }
 
-    else if(workoutType == 2)
-    {
-        
-        int count = 0;
-        for (CardioType cardioTypes : CardioType.values())
-        {
-            count ++;
-            System.out.println(count + ". " + cardioTypes);
-        } 
-
-        int choice = intInputReader("Choose your cardio type", 1,  CardioType.values().length);
-
-        CardioType finalCardioChoice = CardioType.values()[choice-1]; // Index starts at 0
-
-        double distance = doubleInputReader("Enter distance (km)", 0.1, 1000);
-
-        CardioWorkout cardio = new CardioWorkout(date, duration, distance, finalCardioChoice);
-        workoutLogObject.addToWorkoutLog(cardio);
-
-    }
-}
-   
-
-
-public  void workoutSummary()
-{
-    LocalDate date = dateInputReader("Input the date (YYYY-MM-DD)");
-    ArrayList<Workout> workoutsFound = workoutLogObject.findWorkout(date);
-
-    if (workoutsFound.isEmpty())
-    {
-        System.out.println("No workouts found");
+    public static boolean checkPositiveInt(int number, int min, int max) {
+        return number >= 0 && number >= min && number <= max;
     }
 
-    else
-    {
-        System.out.println(workoutsFound);
+    public static boolean checkPositiveDouble(double doubleNumber, double min, double max) {
+        return doubleNumber >= 0 && doubleNumber >= min && doubleNumber <= max;
     }
 
-    
+    public void newWorkout() {
+
+        LocalDate date = dateInputReader("Enter the date of the workout in format YYYY-MM-DD");
+        int duration = intInputReader("Enter the duration of the workout in minutes", 1, 600);
+        int workoutType = intInputReader("1. Strength or 2. Cardio Workout?", 1, 2);
+
+        if (workoutType == 1) {
+            StrengthWorkout strengthWorkout = new StrengthWorkout(date, duration);
+
+            String proceedAddingExercise; // asking user if they want to add more exercises 
+
+            do {
+
+                System.out.print("Exercise name: ");
+                String exerciseName = scanner.nextLine();
+
+                double weight = doubleInputReader("Weight (kg): ", 0.1, 2500.0);
+
+                int sets = intInputReader("Sets: ", 1, 100);
+
+                int reps = intInputReader("Reps: ", 1, 500);
+
+                strengthWorkout.addExercise(new Exercise(exerciseName, weight, reps, sets));
+
+                System.out.println("Do you need to add another exercise? Y/N");
+                proceedAddingExercise = scanner.nextLine();
+
+            } while (proceedAddingExercise.equals("Y"));
+
+            workoutLogObject.addToWorkoutLog(strengthWorkout);
+        } else if (workoutType == 2) {
+
+            int count = 0;
+            for (CardioType cardioTypes : CardioType.values()) {
+                count++;
+                System.out.println(count + ". " + cardioTypes);
+            }
+
+            int choice = intInputReader("Choose your cardio type", 1, CardioType.values().length);
+
+            CardioType finalCardioChoice = CardioType.values()[choice - 1]; // Index starts at 0
+
+            double distance = doubleInputReader("Enter distance (km)", 0.1, 1000);
+
+            CardioWorkout cardio = new CardioWorkout(date, duration, distance, finalCardioChoice);
+            workoutLogObject.addToWorkoutLog(cardio);
+
+        }
+    }
+
+    public void workoutSummary() {
+        LocalDate date = dateInputReader("Input the date (YYYY-MM-DD)");
+        ArrayList<Workout> workoutsFound = workoutLogObject.findWorkout(date);
+
+        if (workoutsFound.isEmpty()) {
+            System.out.println("No workouts found");
+        } else {
+            System.out.println(workoutsFound);
+        }
+
+    }
+
+    public void weeklySummary() {
+        System.out.println("Workouts this week: " + workoutLogObject.countTotalWorkouts() + "\n" + "Weekly Target: " + workoutLogObject.getWeeklyTarget() + "\n" + "Weekly Status: " + workoutLogObject.getTrainingStatus());
+    }
+
 }
-
-    
-
-public void weeklySummary()
-{
-    System.out.println("Workouts this week: " + workoutLogObject.countTotalWorkouts() + "\n" + "Weekly Target: " + workoutLogObject.getWeeklyTarget() + "\n" + "Weekly Status: " + workoutLogObject.getWeeklyTarget());
-}
-
-}
-
-
-   
-

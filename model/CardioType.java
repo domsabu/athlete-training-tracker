@@ -1,6 +1,6 @@
 package model;
-public enum CardioType
-{
+
+public enum CardioType {
     Sprinting,
     Running,
     Cycling,
