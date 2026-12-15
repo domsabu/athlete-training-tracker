@@ -14,8 +14,7 @@ public class Menu {
     WorkoutLog workoutLogObject = new WorkoutLog();
 
     public void main() {
-        System.out.println("What is your Name?");
-        String name = scanner.nextLine();
+        String name = textInputReader("What is your Name?");
 
         int weeklyTargetSessions = intInputReader("How many workouts are you aiming for this week?", 1, 30);
         workoutLogObject.setWeeklyTarget(weeklyTargetSessions);
@@ -39,7 +38,7 @@ public class Menu {
                 weeklySummary();
             }
 
-            proceedMenu = yesNoInputReader("Do you want to continue? Y/N");
+            proceedMenu = yesNoInputReader("Do you want to continue to the Menu? Y/N");
 
         } while (proceedMenu);
 
@@ -69,6 +68,10 @@ public class Menu {
             System.out.println(question);
             String date = scanner.nextLine().trim();
 
+            if (date.trim().isEmpty()) {
+                validDate = false;
+            }
+
             try {
                 dateInput = LocalDate.parse(date);
                 validDate = true;
@@ -80,6 +83,24 @@ public class Menu {
 
         return dateInput;
 
+    }
+
+    public String textInputReader(String userQuestion) {
+        boolean valid = false;
+        String userChoice = null;
+
+        while (valid == false) {
+            System.out.println(userQuestion);
+            userChoice = scanner.nextLine().trim();
+            if (userChoice.trim().isEmpty()) {
+                System.out.println("Please try again \n");
+            } else {
+                valid = true;
+            }
+
+        }
+
+        return userChoice;
     }
 
     public static int intInputReader(String userQuestion, int min, int max) {
@@ -99,6 +120,9 @@ public class Menu {
             } else if (scanner.hasNextDouble()) {
                 scanner.nextLine();
                 System.out.println("Whole numbers only, please try again");
+                valid = false;
+
+            } else if (scanner.hasNext(String)) {
                 valid = false;
             } else {
                 scanner.nextLine();
@@ -148,18 +172,17 @@ public class Menu {
     public void newWorkout() {
 
         LocalDate date = dateInputReader("Enter the date of the workout in format YYYY-MM-DD");
-        int duration = intInputReader("Enter the duration of the workout in minutes", 1, 600);
+        int duration = intInputReader("Enter the duration of the workout in minutes", 1, 240);
         int workoutType = intInputReader("1. Strength or 2. Cardio Workout?", 1, 2);
 
         if (workoutType == 1) {
             StrengthWorkout strengthWorkout = new StrengthWorkout(date, duration);
 
-            String proceedAddingExercise; // asking user if they want to add more exercises 
+            boolean proceedAddingExercise = false; // asking user if they want to add more exercises 
 
             do {
 
-                System.out.print("Exercise name: ");
-                String exerciseName = scanner.nextLine();
+                String exerciseName = textInputReader("Exercise name: ");
 
                 double weight = doubleInputReader("Weight (kg): ", 0.1, 2500.0);
 
@@ -169,12 +192,12 @@ public class Menu {
 
                 strengthWorkout.addExercise(new Exercise(exerciseName, weight, reps, sets));
 
-                System.out.println("Do you need to add another exercise? Y/N");
-                proceedAddingExercise = scanner.nextLine();
+                proceedAddingExercise = yesNoInputReader("Do you need to add another exercise? Y/N");
 
-            } while (proceedAddingExercise.equals("Y"));
+            } while (proceedAddingExercise);
 
             workoutLogObject.addToWorkoutLog(strengthWorkout);
+
         } else if (workoutType == 2) {
 
             int count = 0;
