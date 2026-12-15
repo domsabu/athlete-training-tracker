@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import model.*;
 
+// Stores and searches workouts, made separate from Menu so the logic doesn't depend on input/output and can be unit tested.
 public class WorkoutLog {
 
     private ArrayList<Workout> workoutLog = new ArrayList<>();
@@ -25,6 +26,7 @@ public class WorkoutLog {
         return workoutLog;
     }
 
+    // It counts the last 7 days including the date inputted and prevents workouts being inputted in the future.
     public int countTotalWorkouts() {
         LocalDate today = LocalDate.now();
         LocalDate oneWeekAgoDate = today.minusDays(6);
@@ -54,8 +56,9 @@ public class WorkoutLog {
         return targetMessage;
     }
 
+    // Returns a list because one date can have many workouts
     public ArrayList<Workout> findWorkout(LocalDate date) {
-        ArrayList<Workout> matchesFound = new ArrayList<>();  // There can be multiple workouts on the same day
+        ArrayList<Workout> matchesFound = new ArrayList<>();
         for (Workout i : workoutLog) {
             if (i.getDate().equals(date)) {
                 matchesFound.add(i);

@@ -2,6 +2,8 @@ package model;
 
 import java.time.LocalDate;
 
+/* This class is abstract because a Workout will always either be Strength or Cardio. So it only holds data that they both share.
+    toString method is abtract as each type of workout needs to describe itself in different ways, which is polymorphism */
 public abstract class Workout {
 
     private LocalDate date;
@@ -20,5 +22,5 @@ public abstract class Workout {
         return duration;
     }
 
-    public abstract String toString(); // a workout is always cardio/strength, never created on its own.
+    public abstract String toString();
 }

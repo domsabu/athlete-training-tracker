@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
+// A workout that has a type and distance
 public class CardioWorkout extends Workout {
 
     private double distance;
@@ -13,6 +14,7 @@ public class CardioWorkout extends Workout {
         this.cardioType = cardioType;
     }
 
+    // Returns 0 to avoid dividing by 0
     public String calculatePace() {
         if (distance == 0) {
             return "0";

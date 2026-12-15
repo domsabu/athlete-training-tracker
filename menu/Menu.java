@@ -3,14 +3,14 @@ package menu;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 import logic.WorkoutLog;
 import model.*;
 
+/* Handles all user input and output */
 public class Menu {
 
-    private static Scanner scanner = new Scanner(System.in); // only need one scanner so it is public
+    private static Scanner scanner = new Scanner(System.in); // shared scanner, because several scanners cause input problems
     WorkoutLog workoutLogObject = new WorkoutLog();
 
     public void main() {
@@ -19,17 +19,15 @@ public class Menu {
         int weeklyTargetSessions = intInputReader("How many workouts are you aiming for this week?", 1, 30);
         workoutLogObject.setWeeklyTarget(weeklyTargetSessions);
 
-        Boolean proceedMenu;
+        Boolean proceedMenu; // Created outside of do while loop, otherwise it can't be accessed in the while clause
 
-        do // Used a do while loop to continiously display the Menu until the user has finished
-        {
+        do {
             System.out.println("You have 3 choices " + name + "\n");
 
             String menuChoiceList = (" Option 1: Add a new workout \n Option 2: Display Workout Summary \n Option 3: Display Weekly Summary");
             System.out.println(menuChoiceList);
             int menuChoice = intInputReader("choose option (1-3)", 1, 3);
 
-            // Input validation for the menuChoice number in the Menu to prevent syntax error
             if (menuChoice == 1) {
                 newWorkout();
             } else if (menuChoice == 2) {
@@ -60,6 +58,7 @@ public class Menu {
 
     }
 
+    //  try/catch as there is no method to check the date format
     public LocalDate dateInputReader(String question) {
         LocalDate dateInput = null;
         boolean validDate = false;
@@ -103,6 +102,7 @@ public class Menu {
         return userChoice;
     }
 
+    // Always takes in incorrect input otherwise it would loop forever
     public static int intInputReader(String userQuestion, int min, int max) {
         Boolean valid = false;
         int number = 0;
@@ -122,8 +122,6 @@ public class Menu {
                 System.out.println("Whole numbers only, please try again");
                 valid = false;
 
-            } else if (scanner.hasNext(String)) {
-                valid = false;
             } else {
                 scanner.nextLine();
                 System.out.println("Enter a valid number");
@@ -135,25 +133,25 @@ public class Menu {
         return number;
     }
 
+    // Always takes in incorrect input otherwise it would loop forever
     public static double doubleInputReader(String userQuestion, double min, double max) {
         Boolean valid = false;
         double number = 0;
 
         while (!valid) {
-            try {
-                System.out.println(userQuestion);
-                if (scanner.hasNextDouble()) {
-                    number = scanner.nextDouble();
-                    scanner.nextLine();
-                    valid = checkPositiveDouble(number, min, max);
-                    if (valid == false) {
-                        System.out.println("Out of range, please try again");
-                    }
-                }
 
-            } catch (InputMismatchException e) {
-                System.out.println("Please enter a valid integer");
+            System.out.println(userQuestion);
+            if (scanner.hasNextDouble()) {
+                number = scanner.nextDouble();
                 scanner.nextLine();
+                valid = checkPositiveDouble(number, min, max);
+                if (valid == false) {
+                    System.out.println("Out of range, please try again");
+                }
+            } else {
+                scanner.nextLine();
+                System.out.println("Enter a valid number");
+                valid = false;
             }
 
         }
@@ -178,7 +176,7 @@ public class Menu {
         if (workoutType == 1) {
             StrengthWorkout strengthWorkout = new StrengthWorkout(date, duration);
 
-            boolean proceedAddingExercise = false; // asking user if they want to add more exercises 
+            boolean proceedAddingExercise = false;
 
             do {
 
