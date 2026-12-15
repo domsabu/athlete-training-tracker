@@ -1,4 +1,5 @@
 package model;
+// A single exercise
 
 public class Exercise {
 

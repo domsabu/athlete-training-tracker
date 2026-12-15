@@ -19,7 +19,7 @@ public class Menu {
         int weeklyTargetSessions = intInputReader("How many workouts are you aiming for this week?", 1, 30);
         workoutLogObject.setWeeklyTarget(weeklyTargetSessions);
 
-        Boolean proceedMenu; // Created outside of do while loop, otherwise it can't be accessed in the while clause
+        boolean proceedMenu; // Created outside of do while loop, otherwise it can't be accessed in the while clause
 
         do {
             System.out.println("You have 3 choices " + name + "\n");
@@ -104,7 +104,7 @@ public class Menu {
 
     // Always takes in incorrect input otherwise it would loop forever
     public static int intInputReader(String userQuestion, int min, int max) {
-        Boolean valid = false;
+        boolean valid = false;
         int number = 0;
 
         while (!valid) {
@@ -135,7 +135,7 @@ public class Menu {
 
     // Always takes in incorrect input otherwise it would loop forever
     public static double doubleInputReader(String userQuestion, double min, double max) {
-        Boolean valid = false;
+        boolean valid = false;
         double number = 0;
 
         while (!valid) {
